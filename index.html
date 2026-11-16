@@ -608,6 +608,72 @@ select:focus, input[type="search"]:focus {
   body.pdf-all-print #allTeachersBrowserPrint .teacher-sheet-title { padding:9px !important; font-size:18px !important; }
   body.pdf-all-print #allTeachersBrowserPrint .schedule-cell { min-height:26px !important; }
 }
+
+/* Students-only dashboard: matches Technoda color system. */
+.students-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 24px; align-items: stretch; padding: 28px 30px; margin-bottom: 16px;
+  border-radius: 23px; background: linear-gradient(115deg, #ffffff, #f5fbff);
+  border: 1px solid #dceaf1; box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.students-hero::before {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 7px;
+  background: linear-gradient(#55a4d7, #50b1b8, #8fc43a, #f9ca13, #eb6c00, #e91b5c);
+}
+.students-eyebrow { color: #4396bb; font-size: 12px; font-weight: 900; }
+.students-hero h2 { font-size: 31px; font-weight: 900; margin: 5px 0 8px; }
+.students-hero p { font-size: 13px; color: var(--muted); line-height: 1.75; max-width: 630px; margin: 0; }
+.students-count-emphasis {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; border-radius: 18px; padding: 17px;
+  background: #eaf5fb; border: 1px solid #d4e9f5; color: #397fa9;
+}
+.students-count-emphasis strong { font-size: 58px; font-weight: 900; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.students-count-emphasis .students-count-label { font-size: 12px; font-weight: 800; }
+.students-count-emphasis > span:last-child { font-size: 12px; color: #5c899b; }
+.students-meta-row { display: grid; grid-template-columns: 1fr 1.1fr 1.7fr; gap: 12px; margin: 0 0 18px; }
+.students-meta-tile { display: flex; align-items: center; gap: 13px; min-height: 75px; padding: 14px 18px;
+  border: 1px solid var(--line); background: #fff; border-radius: 17px; box-shadow: 0 8px 20px rgba(74,74,73,.035); }
+.students-meta-icon { display: grid; place-items: center; min-width: 37px; height: 37px; border-radius: 12px; background: #edf7f9; color: #50b1b8; font-size: 19px; font-weight: 800; }
+.students-meta-tile strong { display: block; font-size: 16px; font-weight: 900; line-height: 1.35; }
+.students-meta-tile small { display: block; font-size: 11px; color: #8b8b86; margin-top: 3px; }
+.students-breakdown-panel { padding: 24px; }
+.students-breakdown-heading { margin-bottom: 17px; }
+.students-grades-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.students-grade-card { border: 1px solid #e5e8e6; border-radius: 17px; background: #fff; overflow: hidden; min-width: 0; transition: border-color .18s, box-shadow .18s; }
+.students-grade-card.open { box-shadow: 0 10px 22px rgba(74,74,73,.06); border-color: #b5d8e7; }
+.students-grade-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+  border: 0; text-align: right; background: linear-gradient(#fff, #fbfcfc); padding: 20px 15px 16px; color: var(--charcoal); }
+.students-grade-head:hover, .students-grade-head:focus-visible { background: #f2f9fc; outline-color: #55a4d7; }
+.students-grade-title { display: block; font-size: 20px; font-weight: 900; }
+.students-grade-subtitle { display: block; font-size: 10px; color: #8b8b86; margin-top: 3px; }
+.students-grade-number { font-size: 29px; font-weight: 900; color: #448fba; font-variant-numeric: tabular-nums; }
+.students-grade-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 15px 14px;
+  color: #7d837f; font-size: 11px; }
+.students-grade-arrow { font-size: 18px; color: #50b1b8; transition: transform .2s; }
+.students-grade-card.open .students-grade-arrow { transform: rotate(180deg); }
+.students-class-breakdown { padding: 5px 14px 14px; border-top: 1px solid #edf0ed; background: #fbfdfd; }
+.students-class-row { display: flex; align-items: center; justify-content: space-between; gap: 9px;
+  border-bottom: 1px solid #e9efed; padding: 11px 3px; font-size: 12px; }
+.students-class-row:last-child { border-bottom: 0; }
+.students-class-row strong { font-size: 14px; color: #4d94bc; font-weight: 900; font-variant-numeric: tabular-nums; }
+.students-single-class { font-size: 11px; line-height: 1.7; color: #777773; margin: 11px 3px 1px; }
+.students-data-notice { padding: 12px 2px 0; margin-top: 14px; border-top: 1px solid #f1f1ed;
+  font-size: 11px; color: #84847f; line-height: 1.6; }
+.students-data-notice.live { color: #35816c; }
+.students-source-footnote { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between;
+  color: #777773; font-size: 11px; margin: 17px 3px; line-height: 1.6; }
+.students-source-footnote a { color: #377da5; font-weight: 800; }
+@media (max-width: 1190px) { .students-grades-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .students-grades-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .students-hero { grid-template-columns: 1fr 175px; } .students-meta-row { grid-template-columns: 1fr 1fr; }
+  .students-meta-filter { grid-column: span 2; } }
+@media (max-width: 560px) { .students-hero { grid-template-columns: 1fr; padding: 24px 20px; }
+  .students-count-emphasis strong { font-size: 48px; } .students-meta-row { grid-template-columns: 1fr; }
+  .students-meta-filter { grid-column: auto; } .students-grades-grid { grid-template-columns: 1fr; }
+  .students-breakdown-panel { padding: 16px; } }
+
 </style>
 </head>
 <body>
@@ -627,6 +693,9 @@ select:focus, input[type="search"]:focus {
         </button>
         <button class="nav-item" data-view="teachers">
           <span class="nav-icon">☷</span><span>כל המורים</span>
+        </button>
+        <button class="nav-item" data-view="students">
+          <span class="nav-icon">♙</span><span>תלמידים</span>
         </button>
         <button class="nav-item" data-view="source">
           <span class="nav-icon">↻</span><span>מקור וסנכרון</span>
@@ -771,6 +840,54 @@ select:focus, input[type="search"]:focus {
         </article>
       </section>
 
+
+      <section class="view" id="view-students" aria-label="מספר תלמידים בתכנית המחוננים">
+        <div class="students-hero">
+          <div>
+            <div class="students-eyebrow">תכנית המחוננים · תשפ״ז</div>
+            <h2>תלמידים</h2>
+            <p>מצבת תלמידים לפי שכבה וכיתה, מתוך לשונית "תלמידים" בקובץ sync CRM. מוצגים רק תלמידים פעילים שסוג האוכלוסייה שלהם הוא "מחוננים".</p>
+          </div>
+          <div class="students-count-emphasis">
+            <span class="students-count-label">סה״כ תלמידים במחוננים</span>
+            <strong id="studentsGrandTotal">667</strong>
+            <span>תלמידים פעילים</span>
+          </div>
+        </div>
+
+        <div class="students-meta-row">
+          <div class="students-meta-tile">
+            <span class="students-meta-icon">▦</span>
+            <span><strong id="studentsGradeCount">7</strong><small>שכבות לימוד</small></span>
+          </div>
+          <div class="students-meta-tile">
+            <span class="students-meta-icon">◷</span>
+            <span><strong id="studentsDataState">צילום מצב</strong><small id="studentsDataDate">נבדק ב־16.11.2026</small></span>
+          </div>
+          <div class="students-meta-tile students-meta-filter">
+            <span class="students-meta-icon">✓</span>
+            <span><strong>מחוננים בלבד</strong><small>סוג אוכלוסייה: מחוננים · מצב: פעיל</small></span>
+          </div>
+        </div>
+
+        <div class="panel students-breakdown-panel">
+          <div class="panel-head students-breakdown-heading">
+            <div>
+              <h3>פילוח תלמידים לפי שכבות</h3>
+              <p>לחצו על שכבה כדי לצפות במספר התלמידים בכל כיתה.</p>
+            </div>
+            <button class="btn btn-secondary btn-small" type="button" id="studentsToggleAll">הרחב הכול</button>
+          </div>
+          <div id="studentsGradesGrid" class="students-grades-grid" aria-live="polite"></div>
+          <div id="studentsDataNotice" class="students-data-notice" role="status"></div>
+        </div>
+
+        <div class="students-source-footnote">
+          <span>מקור: <a href="https://docs.google.com/spreadsheets/d/1yDw5exkXpnT0WjaKP8G0r8-l_sVxL9JqP0E0uzV-t6Y/edit?gid=511957840#gid=511957840" target="_blank" rel="noopener noreferrer">sync CRM ← תלמידים</a></span>
+          <span>בשכבות שבהן הכיתות אינן מפורטות בגיליון המקור, הנתונים מוצגים ברמת השכבה בלבד.</span>
+        </div>
+      </section>
+
       <section class="view" id="view-source">
         <div class="source-grid">
           <article class="panel source-card">
@@ -812,6 +929,10 @@ window.APP_CONFIG = {
   SOURCE_SHEET_NAME: "מערכת כללית תשפ״ז",
   SOURCE_SPREADSHEET_ID: "1-VyMH84tm1kMS24_VibF1sTUoh2uwEBtG-VTBM8R5XI",
   AUX_SHEET_NAME: "שהייה ופרטני",
+  STUDENTS_SPREADSHEET_ID: "1yDw5exkXpnT0WjaKP8G0r8-l_sVxL9JqP0E0uzV-t6Y",
+  STUDENTS_SHEET_GID: "511957840",
+  // Optional: put the URL of the private, aggregate-only Apps Script Web App here.
+  STUDENTS_API_URL: "",
   USE_DEMO_IF_API_MISSING: true,
   APP_TITLE: "מערכת ניהול מערכות מורים – תשפ״ז"
 };
@@ -4963,10 +5084,12 @@ window.FALLBACK_DATA = {
       overview: ['לוח בקרה', 'תמונת מצב עדכנית מתוך קובץ המקור'],
       teacher: ['מערכת מורה', 'בחירת מורה והפקת מערכת שבועית'],
       teachers: ['כל המורים', 'חיפוש, סינון והשוואת היקפי שעות'],
+      students: ['תלמידים', 'מצבת תלמידים בתכנית המחוננים לפי שכבות וכיתות'],
       source: ['מקור וסנכרון', 'מצב החיבור לקובץ “מערכות באופקית תשפ״ז”']
     }[view];
     $('pageTitle').textContent = meta[0];
     $('pageSubtitle').textContent = meta[1];
+    $('statusBanner').style.display = view === 'students' ? 'none' : '';
     $('sidebar').classList.remove('open');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -5684,5 +5807,188 @@ window.FALLBACK_DATA = {
 })();
 
 </script>
+
+<script>
+/* Student dashboard is deliberately isolated from the teachers' existing data pipeline. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const LETTERS = ['ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
+  const SNAPSHOT = {
+    date: '16.11.2026',
+    grades: [
+      {grade:'ג', classes:[['ג׳1',19],['ג׳2',17],['ג׳3',21],['ג׳4',16],['ג׳5',16],['ג׳6',20]]},
+      {grade:'ד', classes:[['ד׳1',20],['ד׳2',19],['ד׳3',23],['ד׳4',25],['ד׳5',24],['ד׳6',21]]},
+      {grade:'ה', classes:[['ה׳1',20],['ה׳2',24],['ה׳3',17],['ה׳4',23],['ה׳5',20],['ה׳6',23],['ה׳7',21],['ה׳8',20]]},
+      {grade:'ו', classes:[['לא מפורט לפי כיתה',119]]},
+      {grade:'ז', classes:[['לא מפורט לפי כיתה',75]]},
+      {grade:'ח', classes:[['לא מפורט לפי כיתה',45]]},
+      {grade:'ט', classes:[['לא מפורט לפי כיתה',19]]}
+    ]
+  };
+  let current = SNAPSHOT.grades;
+  let dataMode = 'snapshot';
+  let expanded = new Set();
+  let loading = false;
+  const total = grade => grade.classes.reduce((n, row) => n + Number(row[1] || 0), 0);
+  const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const fmt = n => Number(n).toLocaleString('he-IL');
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderStudents();
+    $('studentsGradesGrid').addEventListener('click', onToggleGrade);
+    $('studentsToggleAll').addEventListener('click', () => {
+      const allOpen = current.every(g => expanded.has(g.grade));
+      expanded = allOpen ? new Set() : new Set(current.map(g => g.grade));
+      renderStudents();
+    });
+    // The original refresh button also reloads the teachers' data unchanged.
+    $('refreshBtn').addEventListener('click', () => loadStudents());
+    if (new URLSearchParams(location.search).get('view') === 'students') {
+      document.querySelector('[data-view="students"]').click();
+    }
+    loadStudents();
+  });
+
+  function onToggleGrade(event) {
+    const button = event.target.closest('button[data-student-grade]');
+    if (!button) return;
+    const grade = button.getAttribute('data-student-grade');
+    if (expanded.has(grade)) expanded.delete(grade); else expanded.add(grade);
+    renderStudents();
+    const matching = [...document.querySelectorAll('button[data-student-grade]')]
+      .find(btn => btn.getAttribute('data-student-grade') === grade);
+    matching?.focus({preventScroll:true});
+  }
+
+  function renderStudents() {
+    const grandTotal = current.reduce((n, grade) => n + total(grade), 0);
+    $('studentsGrandTotal').textContent = fmt(grandTotal);
+    $('studentsGradeCount').textContent = fmt(current.length);
+    $('studentsDataState').textContent = dataMode === 'live' ? 'נתונים חיים' : 'צילום מצב';
+    $('studentsDataDate').textContent = dataMode === 'live' ? 'נטען עכשיו מקובץ המקור' : `נבדק ב־${SNAPSHOT.date}`;
+    $('studentsToggleAll').textContent = current.length && current.every(g => expanded.has(g.grade)) ? 'כווץ הכול' : 'הרחב הכול';
+    $('studentsGradesGrid').innerHTML = current.map((g, i) => {
+      const sum = total(g), isExpanded = expanded.has(g.grade);
+      const detailed = g.classes.some(c => c[0] !== 'לא מפורט לפי כיתה');
+      return `<article class="students-grade-card ${isExpanded ? 'open' : ''}" style="border-top:4px solid ${['#55a4d7','#50b1b8','#8fc43a','#f9ca13','#eb6c00','#e91b5c','#8068ad'][i % 7]}">
+        <button class="students-grade-head" type="button" data-student-grade="${esc(g.grade)}" aria-expanded="${isExpanded}" aria-label="פירוט שכבה ${esc(g.grade)}">
+          <span><span class="students-grade-title">שכבה ${esc(g.grade)}׳</span><span class="students-grade-subtitle">תלמידים פעילים</span></span>
+          <span class="students-grade-number">${fmt(sum)}</span>
+        </button>
+        <div class="students-grade-footer"><span>${detailed ? `${fmt(g.classes.length)} כיתות` : 'ללא פירוט כיתות במקור'}</span><span class="students-grade-arrow" aria-hidden="true">⌄</span></div>
+        <div class="students-class-breakdown" ${isExpanded ? '' : 'hidden'}>${detailed
+          ? g.classes.map(([name, count]) => `<div class="students-class-row"><span>כיתה ${esc(name)}</span><strong>${fmt(count)}</strong></div>`).join('')
+          : `<p class="students-single-class">בגיליון המקור התלמידים משויכים לשכבה ${esc(g.grade)}׳ בלבד, ללא מספרי כיתות נפרדים.<br>סה״כ בשכבה: <strong>${fmt(sum)}</strong> תלמידים.</p>`
+        }</div>
+      </article>`;
+    }).join('');
+  }
+
+  function determineGrade(raw) {
+    const value = String(raw ?? '').trim();
+    const match = value.match(/(?:כיתה\s*)?([גדהוזחט])\s*[׳'״"’]?/);
+    return match ? match[1] : '';
+  }
+  function determineClass(raw, grade) {
+    const value = String(raw ?? '').trim().replace(/[׳’]/g, "'");
+    const m = value.match(/(?:כיתה\s*)?([גדהוזחט])\s*['״"]?\s*(\d+)/);
+    return m && m[1] === grade ? `${grade}׳${Number(m[2])}` : 'לא מפורט לפי כיתה';
+  }
+  function aggregatePairs(rows) {
+    const byGrade = new Map(LETTERS.map(g => [g, new Map()]));
+    for (const [gradeRaw, classRaw] of rows) {
+      const grade = determineGrade(gradeRaw);
+      if (!byGrade.has(grade)) continue;
+      const className = determineClass(classRaw, grade);
+      const map = byGrade.get(grade);
+      map.set(className, (map.get(className) || 0) + 1);
+    }
+    return LETTERS.map(grade => {
+      const classes = [...byGrade.get(grade)]
+        .sort(([a],[b]) => a === 'לא מפורט לפי כיתה' ? 1 : b === 'לא מפורט לפי כיתה' ? -1 : a.localeCompare(b, 'he', {numeric:true}));
+      return {grade, classes};
+    }).filter(g => g.classes.length);
+  }
+  function validateAggregate(grades) {
+    if (!Array.isArray(grades) || !grades.length) throw new Error('Empty grade data');
+    const result = grades.map(g => ({
+      grade: String(g.grade || ''),
+      classes: (g.classes || []).map(row => [String(row[0]), Number(row[1])])
+    }));
+    if (result.some(g => !LETTERS.includes(g.grade) || !g.classes.length || g.classes.some(c => !Number.isInteger(c[1]) || c[1] < 0)))
+      throw new Error('Invalid aggregated response');
+    return result.sort((a, b) => LETTERS.indexOf(a.grade) - LETTERS.indexOf(b.grade));
+  }
+
+  async function loadStudents() {
+    if (loading) return;
+    loading = true;
+    const note = $('studentsDataNotice');
+    if (dataMode !== 'live') note.textContent = 'מנסה לטעון נתונים עדכניים מהגיליון… בינתיים מוצג צילום המצב האחרון שנבדק.';
+    try {
+      const endpoint = (window.APP_CONFIG?.STUDENTS_API_URL || '').trim();
+      let grades;
+      if (endpoint) {
+        const payload = await loadJsonp(endpoint);
+        if (!payload || payload.ok !== true) throw new Error('Bad private aggregate API response');
+        grades = validateAggregate(payload.grades);
+      } else {
+        const payload = await loadGvizCountRows();
+        if (!payload || payload.status === 'error' || !payload.table || !Array.isArray(payload.table.rows))
+          throw new Error('Google Sheets query unavailable');
+        const rows = payload.table.rows.map(row => (row.c || []).map(cell => cell && (cell.v ?? cell.f) || ''));
+        grades = validateAggregate(aggregatePairs(rows));
+      }
+      current = grades;
+      dataMode = 'live';
+      note.textContent = 'הנתונים נטענו מהגיליון וסוננו לפי סוג אוכלוסייה "מחוננים" ומצב "פעיל". אין הצגת פרטים מזהים של תלמידים.';
+      note.classList.add('live');
+    } catch (error) {
+      console.warn('Student counts live refresh unavailable:', error);
+      note.textContent = `מוצג צילום מצב שנבדק בתאריך ${SNAPSHOT.date}. החיבור החי לגיליון אינו זמין מהאתר; לעדכון אוטומטי בגיליון פרטי יש להגדיר כתובת Apps Script שמחזירה נתוני ספירה בלבד.`;
+      note.classList.remove('live');
+    } finally {
+      loading = false;
+      renderStudents();
+    }
+  }
+
+  function loadGvizCountRows() {
+    const id = window.APP_CONFIG?.STUDENTS_SPREADSHEET_ID;
+    const gid = window.APP_CONFIG?.STUDENTS_SHEET_GID;
+    if (!id || !gid) return Promise.reject(new Error('Missing student source'));
+    // Request ONLY grade and class columns: no names, IDs, or contact details.
+    const tq = "select E,T where D = 'מחוננים' and Z = 'פעיל'";
+    return new Promise((resolve, reject) => {
+      const name = `__technoda_students_${Date.now()}_${Math.floor(Math.random()*100000)}`;
+      const script = document.createElement('script');
+      const timeout = setTimeout(() => cleanup(new Error('Timed out')), 12000);
+      const tqx = `out:json;responseHandler:${name}`;
+      script.src = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?gid=${encodeURIComponent(gid)}&tq=${encodeURIComponent(tq)}&tqx=${encodeURIComponent(tqx)}&_=${Date.now()}`;
+      window[name] = data => { cleanup(); resolve(data); };
+      script.onerror = () => cleanup(new Error('Cannot fetch student aggregate source'));
+      script.async = true;
+      document.head.appendChild(script);
+      function cleanup(error) { clearTimeout(timeout); script.remove(); try { delete window[name]; } catch (_) { window[name] = undefined; } if (error) reject(error); }
+    });
+  }
+
+  function loadJsonp(url) {
+    return new Promise((resolve, reject) => {
+      const name = `__technoda_students_api_${Date.now()}_${Math.floor(Math.random()*100000)}`;
+      const script = document.createElement('script');
+      const timeout = setTimeout(() => cleanup(new Error('Timed out')), 12000);
+      script.src = url + (url.includes('?') ? '&' : '?') + `callback=${encodeURIComponent(name)}&_=${Date.now()}`;
+      window[name] = data => { cleanup(); resolve(data); };
+      script.onerror = () => cleanup(new Error('Student counts API unavailable'));
+      script.async = true;
+      document.head.appendChild(script);
+      function cleanup(error) { clearTimeout(timeout); script.remove(); try { delete window[name]; } catch (_) { window[name] = undefined; } if (error) reject(error); }
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
