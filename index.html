@@ -674,6 +674,15 @@ select:focus, input[type="search"]:focus {
   .students-meta-filter { grid-column: auto; } .students-grades-grid { grid-template-columns: 1fr; }
   .students-breakdown-panel { padding: 16px; } }
 
+
+.absence-tools,#absenceTabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.absence-tools{justify-content:space-between;margin-bottom:12px}
+#absenceTabs [aria-pressed=true]{background:#125b7b;color:white;border-color:#125b7b}
+#absenceOpen{text-decoration:none;font-size:14px}
+#view-absences p{color:#515962;font-size:14px;line-height:1.6}
+#view-absences #absenceNote{font-weight:700;color:#935300}
+#absenceFrame{display:block;width:100%;height:clamp(420px,66vh,1050px);border:1px solid var(--line);border-radius:10px;margin-top:14px;background:white}
+.app-shell:has(#view-absences.active) :is(.topbar-actions,.sidebar-footer){display:none}
 </style>
 </head>
 <body>
@@ -693,6 +702,9 @@ select:focus, input[type="search"]:focus {
         </button>
         <button class="nav-item" data-view="teachers">
           <span class="nav-icon">☷</span><span>כל המורים</span>
+        </button>
+        <button class="nav-item" data-view="absences" title="היעדרויות מורים ובקרת דיווחים">
+          <span class="nav-icon" aria-hidden="true">◷</span><span>היעדרויות מורים</span>
         </button>
         <button class="nav-item" data-view="students">
           <span class="nav-icon">♙</span><span>תלמידים</span>
@@ -888,6 +900,21 @@ select:focus, input[type="search"]:focus {
         </div>
       </section>
 
+      <section class="view" id="view-absences">
+        <div class="panel">
+          <div class="absence-tools">
+            <div role="group" aria-label="בחירת גיליון" id="absenceTabs">
+              <button type="button" class="btn btn-secondary" data-absence="1741775905">היעדרויות תשפ״ז</button>
+              <button type="button" class="btn btn-secondary" data-absence="42026">היעדרויות חסרות לבירור</button>
+              <button type="button" class="btn btn-secondary" data-absence="231">בקשה לבדיקה ומקורות</button>
+            </div>
+            <a id="absenceOpen" class="btn btn-primary" target="_blank" rel="noopener noreferrer">פתיחה ב־Google Sheets ↗</a>
+          </div>
+          <p>התצוגה מתרעננת כל 5 דקות. אם הטבלה אינה מוצגת, פתחו אותה ב־Google Sheets בחשבון מורשה.</p>
+          <p id="absenceNote" hidden>שמות המורים בגיליון זה הם הערכה בלבד ודורשים בירור.</p>
+          <iframe id="absenceFrame" title="היעדרויות מורים" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </section>
       <section class="view" id="view-source">
         <div class="source-grid">
           <article class="panel source-card">
@@ -5057,6 +5084,14 @@ window.FALLBACK_DATA = {
 
   function init() {
     bindUI();
+    document.querySelectorAll('[data-absence]').forEach(b=>b.addEventListener('click',()=>{
+      absenceGid=b.dataset.absence;
+      showAbsences();
+    }));
+    if(new URLSearchParams(location.search).get('view')==='absences') setView('absences');
+    document.addEventListener('visibilitychange',()=>{
+      if(state.currentView==='absences' && !document.hidden && Date.now()-absenceTime>=300000) showAbsences();
+    });
     loadData();
   }
 
@@ -5076,11 +5111,34 @@ window.FALLBACK_DATA = {
     $('mobileMenu').addEventListener('click', () => $('sidebar').classList.toggle('open'));
   }
 
+  let absenceGid='1741775905', absenceTimer, absenceTime=0;
+  function showAbsences(){
+    clearTimeout(absenceTimer);
+    if(state.currentView!=='absences' || document.hidden) return;
+    const base='https://docs.google.com/spreadsheets/d/1z75c5xf0Ir8A2hnYF9PGdkvvHriMnYpjTcn3XLGBEpU/';
+    document.querySelectorAll('[data-absence]').forEach(b=>{
+      const active=b.dataset.absence===absenceGid;
+      b.setAttribute('aria-pressed',String(active));
+      if(active) $('absenceFrame').title=b.textContent;
+    });
+    $('absenceNote').hidden=absenceGid!=='42026';
+    $('absenceOpen').href=base+'edit#gid='+absenceGid;
+    absenceTime=Date.now();
+    $('absenceFrame').src=base+'preview?gid='+absenceGid+'&single=true&rm=minimal&refresh='+absenceTime+'#gid='+absenceGid;
+    absenceTimer=setTimeout(showAbsences,300000);
+  }
   function setView(view) {
+    clearTimeout(absenceTimer);
+    if(view!=='absences') $('absenceFrame').removeAttribute('src');
+    const route=new URL(location.href);
+    if(view==='absences') route.searchParams.set('view',view);
+    else if(route.searchParams.get('view')==='absences') route.searchParams.delete('view');
+    if(route.href!==location.href) history.replaceState({},'',route);
     state.currentView = view;
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${view}`));
     document.querySelectorAll('.nav-item').forEach(v => v.classList.toggle('active', v.dataset.view === view));
     const meta = {
+      absences: ['היעדרויות מורים ובקרת דיווחים','מעקב היעדרויות מורים ואישורים · תשפ״ז'],
       overview: ['לוח בקרה', 'תמונת מצב עדכנית מתוך קובץ המקור'],
       teacher: ['מערכת מורה', 'בחירת מורה והפקת מערכת שבועית'],
       teachers: ['כל המורים', 'חיפוש, סינון והשוואת היקפי שעות'],
@@ -5089,7 +5147,8 @@ window.FALLBACK_DATA = {
     }[view];
     $('pageTitle').textContent = meta[0];
     $('pageSubtitle').textContent = meta[1];
-    $('statusBanner').style.display = view === 'students' ? 'none' : '';
+    $('statusBanner').style.display = ['students','absences'].includes(view) ? 'none' : '';
+    if(view==='absences') showAbsences();
     $('sidebar').classList.remove('open');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
