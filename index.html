@@ -675,13 +675,11 @@ select:focus, input[type="search"]:focus {
   .students-breakdown-panel { padding: 16px; } }
 
 
-.absence-tools,#absenceTabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.absence-tools{justify-content:space-between;margin-bottom:12px}
-#absenceTabs [aria-pressed=true]{background:#125b7b;color:white;border-color:#125b7b}
-#absenceOpen{text-decoration:none;font-size:14px}
-#view-absences p{color:#515962;font-size:14px;line-height:1.6}
-#view-absences #absenceNote{font-weight:700;color:#935300}
-#absenceFrame{display:block;width:100%;height:clamp(420px,66vh,1050px);border:1px solid var(--line);border-radius:10px;margin-top:14px;background:white}
+.absence-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.absence-tools a{text-decoration:none;font-size:14px}
+.absence-tools span{font-size:13px;color:#555;margin-inline-end:auto}
+#absenceFrame{display:block;width:100%;height:max(790px,90vh);border:0;background:#f6f6f4}
+@media(max-width:700px){#absenceFrame{height:1080px}}
 .app-shell:has(#view-absences.active) :is(.topbar-actions,.sidebar-footer){display:none}
 </style>
 </head>
@@ -901,19 +899,13 @@ select:focus, input[type="search"]:focus {
       </section>
 
       <section class="view" id="view-absences">
-        <div class="panel">
-          <div class="absence-tools">
-            <div role="group" aria-label="בחירת גיליון" id="absenceTabs">
-              <button type="button" class="btn btn-secondary" data-absence="1741775905">היעדרויות תשפ״ז</button>
-              <button type="button" class="btn btn-secondary" data-absence="42026">היעדרויות חסרות לבירור</button>
-              <button type="button" class="btn btn-secondary" data-absence="231">בקשה לבדיקה ומקורות</button>
-            </div>
-            <a id="absenceOpen" class="btn btn-primary" target="_blank" rel="noopener noreferrer">פתיחה ב־Google Sheets ↗</a>
-          </div>
-          <p>התצוגה מתרעננת כל 5 דקות. אם הטבלה אינה מוצגת, פתחו אותה ב־Google Sheets בחשבון מורשה.</p>
-          <p id="absenceNote" hidden>שמות המורים בגיליון זה הם הערכה בלבד ודורשים בירור.</p>
-          <iframe id="absenceFrame" title="היעדרויות מורים" referrerpolicy="no-referrer"></iframe>
+        <div class="absence-tools">
+          <span>בכניסה הראשונה יש לאשר גישה ב־Google בחלון נפרד ואז ללחוץ על „טעינה מחדש”.</span>
+          <a href="https://script.google.com/macros/s/AKfycbx7syPHCDF4-U5DcL7Znl6J51KHINW0R3mP-MVL_ZFk2XT4Lupiz4AN9g4nvijsBFSheQ/exec" id="absenceOpen" target="_blank" rel="noopener noreferrer" class="btn btn-primary">כניסה ופתיחה בחלון נפרד ↗</a>
+          <button class="btn btn-secondary" id="absenceReload">טעינה מחדש</button>
+          <a href="https://docs.google.com/spreadsheets/d/1z75c5xf0Ir8A2hnYF9PGdkvvHriMnYpjTcn3XLGBEpU/edit" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">גיליון המקור ↗</a>
         </div>
+        <iframe id="absenceFrame" title="ניהול היעדרויות מורים" referrerpolicy="no-referrer"></iframe>
       </section>
       <section class="view" id="view-source">
         <div class="source-grid">
@@ -5084,14 +5076,8 @@ window.FALLBACK_DATA = {
 
   function init() {
     bindUI();
-    document.querySelectorAll('[data-absence]').forEach(b=>b.addEventListener('click',()=>{
-      absenceGid=b.dataset.absence;
-      showAbsences();
-    }));
+    $('absenceReload').addEventListener('click',()=>{if(confirm('לטעון מחדש? שינויים שטרם נשמרו יאבדו.')) $('absenceFrame').src=$('absenceOpen').href;});
     if(new URLSearchParams(location.search).get('view')==='absences') setView('absences');
-    document.addEventListener('visibilitychange',()=>{
-      if(state.currentView==='absences' && !document.hidden && Date.now()-absenceTime>=300000) showAbsences();
-    });
     loadData();
   }
 
@@ -5111,25 +5097,10 @@ window.FALLBACK_DATA = {
     $('mobileMenu').addEventListener('click', () => $('sidebar').classList.toggle('open'));
   }
 
-  let absenceGid='1741775905', absenceTimer, absenceTime=0;
   function showAbsences(){
-    clearTimeout(absenceTimer);
-    if(state.currentView!=='absences' || document.hidden) return;
-    const base='https://docs.google.com/spreadsheets/d/1z75c5xf0Ir8A2hnYF9PGdkvvHriMnYpjTcn3XLGBEpU/';
-    document.querySelectorAll('[data-absence]').forEach(b=>{
-      const active=b.dataset.absence===absenceGid;
-      b.setAttribute('aria-pressed',String(active));
-      if(active) $('absenceFrame').title=b.textContent;
-    });
-    $('absenceNote').hidden=absenceGid!=='42026';
-    $('absenceOpen').href=base+'edit#gid='+absenceGid;
-    absenceTime=Date.now();
-    $('absenceFrame').src=base+'preview?gid='+absenceGid+'&single=true&rm=minimal&refresh='+absenceTime+'#gid='+absenceGid;
-    absenceTimer=setTimeout(showAbsences,300000);
+    if(!$('absenceFrame').hasAttribute('src')) $('absenceFrame').src=$('absenceOpen').href;
   }
   function setView(view) {
-    clearTimeout(absenceTimer);
-    if(view!=='absences') $('absenceFrame').removeAttribute('src');
     const route=new URL(location.href);
     if(view==='absences') route.searchParams.set('view',view);
     else if(route.searchParams.get('view')==='absences') route.searchParams.delete('view');
